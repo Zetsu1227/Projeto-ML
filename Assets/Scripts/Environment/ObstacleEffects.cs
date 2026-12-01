@@ -1,34 +1,23 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Obstacle : MonoBehaviour
+public class NewMonoBehaviourScript : MonoBehaviour
 {
-
-    [Header("Movement")]
-    public float fallSpeed = 1.2f;
-
-    [Header("Reward")]
-    public int recompensa = 0;
 
     [Header("Effect")]
     public GameObject particlePrefab;
 
 
-    void Update()
-    {
-        transform.Translate(Vector3.down * fallSpeed * Time.deltaTime);
-    }
-
     void OnCollisionEnter(Collision collision)
     {
-        //Colisão com o chão
+        //Colisï¿½o com o chï¿½o
         if (collision.gameObject.CompareTag("Ground"))
         {
             Destroy(gameObject);
             SpawnEffect(transform.position);
         }
 
-        //Colisão com o player
+        //Colisï¿½o com o player
         if (collision.gameObject.CompareTag("Player"))
             Destroy(gameObject);
 
@@ -40,7 +29,4 @@ public class Obstacle : MonoBehaviour
         if(particlePrefab != null)
             Instantiate(particlePrefab, position, Quaternion.identity);
     }
-
-    public int GetRecompensa()
-        { return recompensa; }
 }
