@@ -3,9 +3,7 @@ using UnityEngine;
 
 public class QLearning : MonoBehaviour
 {
-    // ======================================================================================================================
     //======================================================== Dados ========================================================
-    // ======================================================================================================================
 
     // Os hiperparâmetros são padrão -> GPT recomendou esses valores
     // O ideal é nós otimizarmos por meio de testes
@@ -27,11 +25,7 @@ public class QLearning : MonoBehaviour
     // Estrutura de dados principal do algoritmo
     private readonly Dictionary<string, float[]> qTable = new Dictionary<string, float[]>();
 
-
-    // ======================================================================================================================
     // ======================================================= Métodos ======================================================
-    // ======================================================================================================================
-
 
     // Escolhe a próxima ação do agente com base no estado atual,
     // equilibrando exploração (escolher uma ação aleatória) e aproveitamento (escolher a ação com maior valor Q)
