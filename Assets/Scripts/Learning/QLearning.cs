@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class QLearning : MonoBehaviour
+public class QLearning : MonoBehaviour, ILearningMethod
 {
     //======================================================== Dados ========================================================
 
