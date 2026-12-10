@@ -8,7 +8,7 @@ public class AgentController : MonoBehaviour
 
     private void Start()
     {
-        environment = GetComponent<EnvironmentController>()
+        environment = GetComponent<EnvironmentController>();
             
         learningMethod = GetComponent<QLearning>();
 
