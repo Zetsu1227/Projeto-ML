@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class AgentController : MonoBehaviour
 {
@@ -9,12 +9,11 @@ public class AgentController : MonoBehaviour
     private void Start()
     {
         environment = GetComponent<EnvironmentController>();
-            
         learningMethod = GetComponent<QLearning>();
 
         if (environment == null || learningMethod == null)
         {
-            Debug.LogError("Componentes necessários não encontrados no jogador");
+            Debug.LogError("Required components were not found on the player.");
             enabled = false;
             return;
         }
@@ -26,5 +25,4 @@ public class AgentController : MonoBehaviour
     {
         environment.ExecuteAction(action);
     }
-
 }

@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class EnvironmentObserver : MonoBehaviour
@@ -16,73 +15,56 @@ public class EnvironmentObserver : MonoBehaviour
 
     public State ObserveState()
     {
-        State state = new State();
+        // Cria uma entrada para cada coluna configurada.
+        int columnCount = columnPositions == null ? 0 : columnPositions.Length;
+        ObstacleInfo[] columnInfo = new ObstacleInfo[columnCount];
+        float[] closestDistances = new float[columnCount];
 
-        state.agentColumn = GetAgentColumn();
+        for (int i = 0; i < closestDistances.Length; i++)
+            closestDistances[i] = Mathf.Infinity;
 
-        state.column0 = GetObstacleInfo(0);
-        state.column1 = GetObstacleInfo(1);
-        state.column2 = GetObstacleInfo(2);
-        state.column3 = GetObstacleInfo(3);
-        state.column4 = GetObstacleInfo(4);
-
-        return state;
-    }
-
-    private ObstacleInfo GetObstacleInfo(int column)
-    {
-        ObstacleInfo info = new ObstacleInfo();
-
-        // Recompensa 0 significa que não existe obstáculo.
-        info.recompensa = 0;
-        info.distance = 0;
-
-        float closestDistance = Mathf.Infinity;
-
-        // Procura todos os obstáculos existentes na cena.
-        Obstacle[] obstacles = FindObjectsByType<Obstacle>(
-            FindObjectsSortMode.None
-        );
+        // Busca os obstáculos uma única vez e mantém o mais próximo por coluna.
+        Obstacle[] obstacles = FindObjectsByType<Obstacle>(FindObjectsSortMode.None);
 
         foreach (Obstacle obstacle in obstacles)
         {
-            int obstacleColumn = GetObstacleColumn(obstacle);
-
-            // Ignora obstáculos que estão em outra coluna.
-            if (obstacleColumn != column)
+            int column = GetClosestColumn(obstacle.transform.position.x);
+            if (column < 0)
                 continue;
 
-            // Distância vertical entre o obstáculo e o agente.
-            float distance = Mathf.Abs(
-                obstacle.transform.position.y -
-                transform.position.y
-            );
+            float distance = Mathf.Abs(obstacle.transform.position.y - transform.position.y);
+            if (distance >= closestDistances[column])
+                continue;
 
-            // Seleciona o obstáculo mais próximo.
-            if (distance < closestDistance)
+            closestDistances[column] = distance;
+            columnInfo[column] = new ObstacleInfo
             {
-                closestDistance = distance;
-
-                info.recompensa = obstacle.recompensa;
-                info.distance = DiscretizeDistance(distance);
-            }
+                reward = obstacle.reward,
+                distance = DiscretizeDistance(distance)
+            };
         }
 
-        return info;
+        return new State
+        {
+            agentColumn = GetClosestColumn(transform.position.x),
+            columns = columnInfo
+        };
     }
 
-    private int GetObstacleColumn(Obstacle obstacle)
+    private int GetClosestColumn(float xPosition)
     {
-        int closestColumn = 0;
+        if (columnPositions == null || columnPositions.Length == 0)
+            return -1;
+
+        int closestColumn = -1;
         float closestDistance = Mathf.Infinity;
 
         for (int i = 0; i < columnPositions.Length; i++)
         {
-            float distance = Mathf.Abs(
-                obstacle.transform.position.x -
-                columnPositions[i].position.x
-            );
+            if (columnPositions[i] == null)
+                continue;
 
+            float distance = Mathf.Abs(xPosition - columnPositions[i].position.x);
             if (distance < closestDistance)
             {
                 closestDistance = distance;
@@ -102,27 +84,5 @@ public class EnvironmentObserver : MonoBehaviour
             return 1;
 
         return 0;
-    }
-
-    private int GetAgentColumn()
-    {
-        int closestColumn = 0;
-        float closestDistance = Mathf.Infinity;
-
-        for (int i = 0; i < columnPositions.Length; i++)
-        {
-            float distance = Mathf.Abs(
-                transform.position.x -
-                columnPositions[i].position.x
-            );
-
-            if (distance < closestDistance)
-            {
-                closestDistance = distance;
-                closestColumn = i;
-            }
-        }
-
-        return closestColumn;
     }
 }

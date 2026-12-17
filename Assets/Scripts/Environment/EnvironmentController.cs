@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class EnvironmentController : MonoBehaviour, IEnvironment
 {
@@ -12,7 +12,7 @@ public class EnvironmentController : MonoBehaviour, IEnvironment
 
         if (playerMovement == null || environmentObserver == null)
         {
-            Debug.LogError("Componentes necessários não encontrados no jogador");
+            Debug.LogError("Required components were not found on the player.");
             enabled = false;
         }
     }
